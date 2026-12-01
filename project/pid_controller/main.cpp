@@ -301,19 +301,23 @@ int main ()
           double error_steer;
           double steer_output;
           int index = 0;
+          double min_dist = std::numeric_limits<double>::max();
           /**
           * TODO (step 3): compute the steer error (error_steer) from the position and the desired trajectory
           **/
 //           error_steer = 0;
-          if(x_points.size() > 0 && y_points.size() > 0){
+          if(!x_points.empty() && !y_points.empty()){
             // index = std::min(x_points.size(), y_points.size()) - 1;
-            for(int j = 0; j < x_points.size() - 1; j++){
-              if(std::hypot(x_points[j] - x_position, y_points[j] - y_position) < 
-                 std::hypot(x_points[j+1] - x_position, y_points[j+1] - y_position)){
+            for(int j = 0; j < std::min(x_points.size(), y_points.size()); j++){
+              double dist = sqrt(pow(x_position - x_points[j], 2) + pow(y_position - y_points[j], 2));
+              if(dist < min_dist){
+                min_dist = dist;
                 index = j;
               }
             }
-            error_steer = angle_between_points(x_position, y_position, x_points[index], y_points[index]) - yaw;
+
+            double desired_heading = angle_between_points(x_position, y_position, x_points[index], y_points[index]);
+            error_steer = atan2(sin(desired_heading - yaw), cos(desired_heading - yaw));
           } else {
             error_steer = 0.0;
           }
