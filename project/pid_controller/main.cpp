@@ -318,7 +318,7 @@ int main ()
 
             // double desired_heading = angle_between_points(x_position, y_position, x_points[index], y_points[index]);
             // error_steer = atan2(sin(desired_heading - yaw), cos(desired_heading - yaw));
-            double error_steer = angle_between_points(x_position, y_position, x_points[index], y_points[index]);
+            double error_steer = angle_between_points(x_points[index], y_points[index],x_position, y_position);
           } else {
             error_steer = 0.0;
           }
