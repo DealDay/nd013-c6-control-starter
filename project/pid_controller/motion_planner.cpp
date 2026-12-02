@@ -203,8 +203,7 @@ std::vector<std::vector<PathPoint>> MotionPlanner::generate_spirals(
     end.z = goal.location.z;
     end.theta = goal.rotation.yaw;
     end.kappa = 0.0;
-    // end.s = std::sqrt((end.x * end.x) + (end.y * end.y));
-    end.s = std::hypot(end.x - start.x, end.y - start.y);
+    end.s = std::sqrt((end.x * end.x) + (end.y * end.y));
     end.dkappa = 0.0;
     end.ddkappa = 0.0;
 

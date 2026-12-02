@@ -167,7 +167,7 @@ void path_planner(vector<double>& x_points, vector<double>& y_points, vector<dou
 
   if(best_spirals.size() > 0)
   	best_spiral_idx = best_spirals[best_spirals.size()-1];
-    cout << "Best spiral idx: " << best_spiral_idx << endl;
+    // cout << "Best spiral idx: " << best_spiral_idx << endl;
   if(best_spiral_idx == -1){
   	cout << "Error: No best spiral found " << endl;
   	return;
@@ -309,7 +309,7 @@ int main ()
           if(!x_points.empty() && !y_points.empty()){
             // index = std::min(x_points.size(), y_points.size()) - 1;
             for(int j = 0; j < std::min(x_points.size(), y_points.size()); j++){
-              double dist = sqrt(pow(x_position - x_points[j], 2) + pow(y_position - y_points[j], 2));
+              double dist = std::hypot(x_points[j] - x_position, y_points[j] - y_position);
               if(dist < min_dist){
                 min_dist = dist;
                 index = j;
