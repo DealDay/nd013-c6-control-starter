@@ -315,7 +315,7 @@ int main ()
                 index = j;
               }
             }
-            cout << "Closest point index: " << index << std::endl;
+            // cout << "Closest point index: " << index << std::endl;
 
             double desired_heading = angle_between_points(x_position, y_position, x_points[index], y_points[index]);
             error_steer = atan2(sin(desired_heading - yaw), cos(desired_heading - yaw));
