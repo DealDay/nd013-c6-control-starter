@@ -315,13 +315,17 @@ int main ()
                 index = j;
               }
             }
+            cout << "Closest point index: " << index << std::endl;
 
-            // double desired_heading = angle_between_points(x_position, y_position, x_points[index], y_points[index]);
-            // error_steer = atan2(sin(desired_heading - yaw), cos(desired_heading - yaw));
-            double error_steer = angle_between_points(x_points[index], y_points[index], x_position, y_position) - yaw;
+            double desired_heading = angle_between_points(x_position, y_position, x_points[index], y_points[index]);
+            error_steer = atan2(sin(desired_heading - yaw), cos(desired_heading - yaw));
+            x_points.erase(x_points.begin(), x_points.begin() + index);
+            y_points.erase(y_points.begin(), y_points.begin() + index);
+            // double error_steer = angle_between_points(x_points[index], y_points[index], x_position, y_position) - yaw;
           } else {
             error_steer = 0.0;
           }
+          std::cout << "index: " << index << std::endl;
           std::cout << "error_steer: " << error_steer << std::endl;
 
           /**
