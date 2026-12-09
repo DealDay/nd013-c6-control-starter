@@ -230,9 +230,11 @@ int main ()
   **/
 
   PID pid_steer = PID();
-  pid_steer.Init(0.31, 0.001, 0.3, 1.2, -1.2);
+  // pid_steer.Init(0.31, 0.001, 0.3, 1.2, -1.2);
+  pid_steer.Init(0.29, 0.0011, 0.71, 1.2, -1.2);
   PID pid_throttle = PID();
-  pid_throttle.Init(0.1, 0.001, 0.0, 1.0, -1.0);
+  // pid_throttle.Init(0.1, 0.001, 0.0, 1.0, -1.0);
+  pid_throttle.Init(0.21, 0.001, 0.019, 1.0, -1.0);
 
   h.onMessage([&pid_steer, &pid_throttle, &new_delta_time, &timer, &prev_timer, &i, &prev_timer](uWS::WebSocket<uWS::SERVER> ws, char *data, size_t length, uWS::OpCode opCode)
   {
@@ -300,7 +302,7 @@ int main ()
           // Compute steer error
           double error_steer;
           double steer_output;
-          int index = 0;
+          int ind = 0;
           double min_dist = std::numeric_limits<double>::max();
           /**
           * TODO (step 3): compute the steer error (error_steer) from the position and the desired trajectory
@@ -312,20 +314,20 @@ int main ()
               double dist = std::hypot(x_points[j] - x_position, y_points[j] - y_position);
               if(dist < min_dist){
                 min_dist = dist;
-                index = j;
+                ind = j;
               }
             }
-            // cout << "Closest point index: " << index << std::endl;
+            // cout << "Closest point index: " << ind << std::endl;
 
-            double desired_heading = angle_between_points(x_position, y_position, x_points[index], y_points[index]);
-            error_steer = atan2(sin(desired_heading - yaw), cos(desired_heading - yaw));
-            x_points.erase(x_points.begin(), x_points.begin() + index);
-            y_points.erase(y_points.begin(), y_points.begin() + index);
-            // double error_steer = angle_between_points(x_points[index], y_points[index], x_position, y_position) - yaw;
+            // double desired_heading = angle_between_points(x_position, y_position, x_points[ind], y_points[ind]);
+            // error_steer = atan2(sin(desired_heading - yaw), cos(desired_heading - yaw));
+            // x_points.erase(x_points.begin(), x_points.begin() + ind);
+            // y_points.erase(y_points.begin(), y_points.begin() + ind);
+            double error_steer = angle_between_points(x_position, y_position, x_points[ind], y_points[ind]) - yaw;
           } else {
             error_steer = 0.0;
           }
-          std::cout << "index: " << index << std::endl;
+          std::cout << "index: " << ind << std::endl;
           std::cout << "error_steer: " << error_steer << std::endl;
 
           /**
@@ -360,7 +362,7 @@ int main ()
           * TODO (step 2): compute the throttle error (error_throttle) from the position and the desired speed
           **/
           // modify the following line for step 2
-          error_throttle = v_points[index] - velocity;
+          error_throttle = v_points[ind] - velocity;
 
           double throttle_output = 0.0;
           double brake_output = 0.0;
