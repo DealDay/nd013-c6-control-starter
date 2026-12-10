@@ -230,7 +230,7 @@ int main ()
   **/
 
   PID pid_steer = PID();
-  // pid_steer.Init(0.31, 0.001, 0.3, 1.2, -1.2);
+  // pid_steer.Init(0.25, 0.00, 0.5, 1.2, -1.2);
   pid_steer.Init(0.29, 0.0011, 0.71, 1.2, -1.2);
   PID pid_throttle = PID();
   // pid_throttle.Init(0.1, 0.001, 0.0, 1.0, -1.0);
@@ -323,7 +323,8 @@ int main ()
             // error_steer = atan2(sin(desired_heading - yaw), cos(desired_heading - yaw));
             // x_points.erase(x_points.begin(), x_points.begin() + ind);
             // y_points.erase(y_points.begin(), y_points.begin() + ind);
-            double error_steer = angle_between_points(x_position, y_position, x_points[ind], y_points[ind]) - yaw;
+            // error_steer = angle_between_points(x_position, y_position, x_points[ind], y_points[ind]) - yaw;
+            error_steer = angle_between_points(y_position, x_position, y_points[ind], x_points[ind]) - yaw;
           } else {
             error_steer = 0.0;
           }
