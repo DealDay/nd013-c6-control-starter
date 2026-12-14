@@ -287,7 +287,9 @@ int main ()
 
           // Save time and compute delta time
           // timer = sim_time;
+          // cout << "Sim time: " << sim_time << endl;
           time(&timer);
+          // cout << "Timer: " << timer << endl;
           new_delta_time = difftime(timer, prev_timer);
           cout << "Delta time: " << new_delta_time << endl;
           prev_timer = timer;
