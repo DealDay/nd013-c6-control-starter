@@ -121,7 +121,6 @@ void path_planner(vector<double>& x_points, vector<double>& y_points, vector<dou
   	  x_points.push_back(point_x);
   	  y_points.push_back(point_y);
   	  v_points.push_back(0);
-
   	}
   	return;
   }
@@ -230,11 +229,11 @@ int main ()
   **/
 
   PID pid_steer = PID();
-  // pid_steer.Init(0.25, 0.00, 0.5, 1.2, -1.2);
-  pid_steer.Init(0.29, 0.0011, 0.71, 1.2, -1.2);
+  pid_steer.Init(0.25, 0.00, 0.5, 1.2, -1.2);
+  // pid_steer.Init(0.29, 0.0011, 0.71, 1.2, -1.2);
   PID pid_throttle = PID();
-  // pid_throttle.Init(0.1, 0.001, 0.0, 1.0, -1.0);
-  pid_throttle.Init(0.21, 0.001, 0.019, 1.0, -1.0);
+  pid_throttle.Init(0.1, 0.001, 0.0, 1.0, -1.0);
+  // pid_throttle.Init(0.21, 0.001, 0.019, 1.0, -1.0);
 
   h.onMessage([&pid_steer, &pid_throttle, &new_delta_time, &timer, &prev_timer, &i, &prev_timer](uWS::WebSocket<uWS::SERVER> ws, char *data, size_t length, uWS::OpCode opCode)
   {
@@ -277,6 +276,8 @@ int main ()
           goal.location.y = waypoint_y;
           goal.rotation.yaw = waypoint_t;
 
+          cout << "Waypoint: x: " << waypoint_x << " y: " << waypoint_y << " t: " << waypoint_t << endl;
+
           vector< vector<double> > spirals_x;
           vector< vector<double> > spirals_y;
           vector< vector<double> > spirals_v;
@@ -285,8 +286,10 @@ int main ()
           path_planner(x_points, y_points, v_points, yaw, velocity, goal, is_junction, tl_state, spirals_x, spirals_y, spirals_v, best_spirals);
 
           // Save time and compute delta time
+          timer = sim_time;
           time(&timer);
           new_delta_time = difftime(timer, prev_timer);
+
           prev_timer = timer;
 
           ////////////////////////////////////////
@@ -323,8 +326,7 @@ int main ()
             // error_steer = atan2(sin(desired_heading - yaw), cos(desired_heading - yaw));
             // x_points.erase(x_points.begin(), x_points.begin() + ind);
             // y_points.erase(y_points.begin(), y_points.begin() + ind);
-            // error_steer = angle_between_points(x_position, y_position, x_points[ind], y_points[ind]) - yaw;
-            error_steer = angle_between_points(y_position, x_position, y_points[ind], x_points[ind]) - yaw;
+            error_steer = angle_between_points(x_position, y_position, x_points[ind], y_points[ind]) - yaw;
           } else {
             error_steer = 0.0;
           }
