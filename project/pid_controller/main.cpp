@@ -286,10 +286,10 @@ int main ()
           path_planner(x_points, y_points, v_points, yaw, velocity, goal, is_junction, tl_state, spirals_x, spirals_y, spirals_v, best_spirals);
 
           // Save time and compute delta time
-          timer = sim_time;
+          // timer = sim_time;
           time(&timer);
           new_delta_time = difftime(timer, prev_timer);
-
+          cout << "Delta time: " << new_delta_time << endl;
           prev_timer = timer;
 
           ////////////////////////////////////////
