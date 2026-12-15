@@ -180,8 +180,9 @@ class World(object):
                 _tl_state = str(carla.TrafficLightState.Green)
 
             return point.x, point.y, waypoint.transform.rotation.yaw * math.pi/180, False
+            # return point.x, point.y, waypoint.transform.rotation.yaw, False
 
-        waypoint = waypoint.next(distance_lookahead(magnitude(self.player.get_velocity() ), magnitude(self.player.get_acceleration() ) ))[0]
+        waypoint = waypoint.next(distance_lookahead(magnitude(self.player.get_velocity()), magnitude(self.player.get_acceleration())))[0]
         point = waypoint.transform.location
 
         not_junction = [475, 1168, 82, 1932]
